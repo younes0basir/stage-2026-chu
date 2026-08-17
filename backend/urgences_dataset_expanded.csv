@@ -1,0 +1,159 @@
+Code_ID,Motif_Patient,Catégorie_Médicale,Niveau_Urgence,Temps_Attente_Max_Cible
+ER-0102,Urticaire sévère et prurit intense,Dermatologique,✅ Routiniers,< 120 min
+ER-0105,Eczéma sévère du visage,Dermatologique,⚡ Urgents,< 30 min
+ER-0116,Choc anaphylactique suspecté,Immunologique,Critiques,Immédiat
+ER-0111,Angioedème des voies aériennes,Immunologique,Critiques,Immédiat
+ER-0145,Intoxication alcoolique sévère,Psychiatrique / Toxicologie,⚡ Urgents,< 30 min
+ER-0119,Choc anaphylactique suspecté,Immunologique,⚡ Urgents,< 15 min
+ER-0098,Fracture ouverte de la jambe,Traumatisme,⚡ Urgents,< 30 min
+ER-0076,Conjonctivite purulente,Infectieux,✅ Routiniers,< 120 min
+ER-0080,Suspicion de méningite,Infectieux,✅ Routiniers,< 90 min
+ER-0062,Perte de conscience brève,Neurologique,✅ Routiniers,< 90 min
+ER-0048,Wheezing et respiration sifflante,Respiratoire,Critiques,Immédiat
+ER-0125,Douleur au cou avec raideur,Musculosquelettique,⚡ Urgents,< 60 min
+ER-0061,Traumatisme crânien avec perte de connaissance,Neurologique,Critiques,Immédiat
+ER-0121,Réaction allergique avec gonflement du visage,Immunologique,⚡ Urgents,< 15 min
+ER-0022,Hémorragie digestive haute (Vomissement de sang),Digestif,Critiques,Immédiat
+ER-0032,Toux avec expectoration sanguinolente,Respiratoire,⚡ Urgents,< 15 min
+ER-0020,Constipation extrême avec douleur,Digestif,⚡ Urgents,< 30 min
+ER-0113,Allergie médicamenteuse sévère,Immunologique,⚡ Urgents,< 15 min
+ER-0131,Douleur lombaire aiguë (Lumbago mécanique),Musculosquelettique,✅ Routiniers,< 120 min
+ER-0120,Choc anaphylactique suspecté,Immunologique,Critiques,Immédiat
+ER-0058,Accident Vasculaire Cérébral suspecté (AVC),Neurologique,Critiques,Immédiat
+ER-0047,Wheezing et respiration sifflante,Respiratoire,✅ Routiniers,< 90 min
+ER-0051,Tremblements et spasmes,Neurologique,Critiques,Immédiat
+ER-0019,Appendicite suspecte,Digestif,Critiques,Immédiat
+ER-0107,Urticaire sévère et prurit intense,Dermatologique,✅ Routiniers,< 120 min
+ER-0090,Coupure superficielle au doigt (Sutures),Traumatisme,⚡ Urgents,< 30 min
+ER-0017,Hypertension artérielle sévère (> 180/110),Cardiovasculaire,⚡ Urgents,< 15 min
+ER-0144,Crise d'anxiété aiguë,Psychiatrique / Toxicologie,Critiques,Immédiat
+ER-0029,Constipation extrême avec douleur,Digestif,⚡ Urgents,< 30 min
+ER-0018,Palpitations cardiaques rapides,Cardiovasculaire,Critiques,Immédiat
+ER-0056,Tremblements et spasmes,Neurologique,⚡ Urgents,< 15 min
+ER-0030,Diarrhée sévère avec déshydratation,Digestif,Critiques,Immédiat
+ER-0074,Fièvre haute persistante (> 39°C),Infectieux,✅ Routiniers,< 90 min
+ER-0054,Tremblements et spasmes,Neurologique,✅ Routiniers,< 90 min
+ER-0155,Certificat médical,Administratif,✅ Routiniers,< 120 min
+ER-0059,Céphalées avec raideur de la nuque,Neurologique,⚡ Urgents,< 15 min
+ER-0140,Crise d'anxiété aiguë,Psychiatrique / Toxicologie,⚡ Urgents,< 30 min
+ER-0079,Fièvre haute persistante (> 39°C),Infectieux,✅ Routiniers,< 90 min
+ER-0039,Toux persistante sans fièvre,Respiratoire,Critiques,Immédiat
+ER-0109,Psoriasis en crise,Dermatologique,✅ Routiniers,< 120 min
+ER-0025,Douleur épigastrique aiguë,Digestif,Critiques,Immédiat
+ER-0021,Vomissements et déshydratation modérée,Digestif,⚡ Urgents,< 30 min
+ER-0081,Fièvre isolée chez un adulte (38.5°C),Infectieux,⚡ Urgents,< 30 min
+ER-0092,Fracture fermée du poignet,Traumatisme,⚡ Urgents,< 30 min
+ER-0007,Syncope et vertiges,Cardiovasculaire,Critiques,Immédiat
+ER-0089,Fracture fermée du poignet,Traumatisme,⚡ Urgents,< 30 min
+ER-0066,Migraines sévères et intractables,Neurologique,Critiques,Immédiat
+ER-0001,Douleur thoracique atypique,Cardiovasculaire,Critiques,Immédiat
+ER-0124,Douleur articulaire généralisée,Musculosquelettique,✅ Routiniers,< 90 min
+ER-0073,Mal de gorge sévère avec fièvre,Infectieux,✅ Routiniers,< 120 min
+ER-0134,Contracture musculaire sévère,Musculosquelettique,✅ Routiniers,< 120 min
+ER-0031,Dyspnée aiguë à l'effort,Respiratoire,Critiques,Immédiat
+ER-0104,Éruption cutanée généralisée,Dermatologique,✅ Routiniers,< 120 min
+ER-0112,Choc anaphylactique suspecté,Immunologique,⚡ Urgents,< 15 min
+ER-0055,Perte de conscience brève,Neurologique,Critiques,Immédiat
+ER-0123,Douleur lombaire aiguë (Lumbago mécanique),Musculosquelettique,✅ Routiniers,< 90 min
+ER-0110,Abcès cutané avec suppuration,Dermatologique,✅ Routiniers,< 120 min
+ER-0115,Angioedème des voies aériennes,Immunologique,Critiques,Immédiat
+ER-0077,Conjonctivite purulente,Infectieux,✅ Routiniers,< 120 min
+ER-0153,Certificat médical,Administratif,✅ Routiniers,< 120 min
+ER-0036,Wheezing et respiration sifflante,Respiratoire,Critiques,Immédiat
+ER-0028,Appendicite suspecte,Digestif,Critiques,Immédiat
+ER-0114,Allergie médicamenteuse sévère,Immunologique,⚡ Urgents,< 15 min
+ER-0087,Fracture fermée du poignet,Traumatisme,⚡ Urgents,< 30 min
+ER-0002,Douleur thoracique aiguë radiative,Cardiovasculaire,⚡ Urgents,< 15 min
+ER-0138,Comportement suicidaire,Psychiatrique / Toxicologie,Critiques,Immédiat
+ER-0046,Wheezing et respiration sifflante,Respiratoire,⚡ Urgents,< 15 min
+ER-0016,Hypertension artérielle sévère (> 180/110),Cardiovasculaire,Critiques,Immédiat
+ER-0072,Infection urinaire avec fièvre,Infectieux,⚡ Urgents,< 30 min
+ER-0099,Abcès cutané avec suppuration,Dermatologique,⚡ Urgents,< 30 min
+ER-0023,Appendicite suspecte,Digestif,⚡ Urgents,< 30 min
+ER-0049,Perte de conscience brève,Neurologique,✅ Routiniers,< 90 min
+ER-0053,Migraines sévères et intractables,Neurologique,⚡ Urgents,< 15 min
+ER-0128,Contracture musculaire sévère,Musculosquelettique,✅ Routiniers,< 90 min
+ER-0071,Infection urinaire avec fièvre,Infectieux,⚡ Urgents,< 30 min
+ER-0122,Réaction allergique avec gonflement du visage,Immunologique,Critiques,Immédiat
+ER-0149,Crise d'anxiété aiguë,Psychiatrique / Toxicologie,⚡ Urgents,< 30 min
+ER-0041,Dyspnée aiguë à l'effort,Respiratoire,⚡ Urgents,< 15 min
+ER-0156,Certificat médical,Administratif,✅ Routiniers,< 120 min
+ER-0037,Toux persistante sans fièvre,Respiratoire,✅ Routiniers,< 90 min
+ER-0042,Dyspnée aiguë à l'effort,Respiratoire,✅ Routiniers,< 90 min
+ER-0126,Contracture musculaire sévère,Musculosquelettique,✅ Routiniers,< 90 min
+ER-0118,Réaction allergique avec gonflement du visage,Immunologique,⚡ Urgents,< 15 min
+ER-0127,Douleur au cou avec raideur,Musculosquelettique,✅ Routiniers,< 120 min
+ER-0011,Arrêt cardio-respiratoire,Cardiovasculaire,⚡ Urgents,< 15 min
+ER-0151,Renouvellement d'ordonnance,Administratif,✅ Routiniers,< 120 min
+ER-0139,Crise d'anxiété aiguë,Psychiatrique / Toxicologie,Critiques,Immédiat
+ER-0094,Brûlure thermique simple au bras,Traumatisme,⚡ Urgents,< 30 min
+ER-0100,Éruption cutanée généralisée,Dermatologique,✅ Routiniers,< 120 min
+ER-0097,Brûlure chimique cutanée,Traumatisme,Critiques,Immédiat
+ER-0035,Toux avec expectoration sanguinolente,Respiratoire,Critiques,Immédiat
+ER-0015,Douleur thoracique atypique,Cardiovasculaire,⚡ Urgents,< 15 min
+ER-0083,Polytrauma suite à accident,Traumatisme,⚡ Urgents,< 30 min
+ER-0070,Mal de gorge sévère avec fièvre,Infectieux,✅ Routiniers,< 90 min
+ER-0004,Arrêt cardio-respiratoire,Cardiovasculaire,Critiques,Immédiat
+ER-0157,Renouvellement d'ordonnance,Administratif,✅ Routiniers,< 120 min
+ER-0027,Diarrhée sévère avec déshydratation,Digestif,⚡ Urgents,< 30 min
+ER-0075,Suspicion de méningite,Infectieux,✅ Routiniers,< 120 min
+ER-0117,Réaction allergique avec gonflement du visage,Immunologique,⚡ Urgents,< 15 min
+ER-0108,Eczéma sévère du visage,Dermatologique,⚡ Urgents,< 30 min
+ER-0095,Fracture fermée du poignet,Traumatisme,⚡ Urgents,< 30 min
+ER-0137,Intoxication alcoolique sévère,Psychiatrique / Toxicologie,⚡ Urgents,< 30 min
+ER-0067,Mal de gorge sévère avec fièvre,Infectieux,✅ Routiniers,< 120 min
+ER-0063,Convulsions en cours,Neurologique,Critiques,Immédiat
+ER-0085,Fracture ouverte de la jambe,Traumatisme,⚡ Urgents,< 30 min
+ER-0045,Crise d'asthme modérée,Respiratoire,Critiques,Immédiat
+ER-0142,Intoxication alcoolique sévère,Psychiatrique / Toxicologie,Critiques,Immédiat
+ER-0129,Contracture musculaire sévère,Musculosquelettique,⚡ Urgents,< 60 min
+ER-0136,Intoxication médicamenteuse volontaire,Psychiatrique / Toxicologie,Critiques,Immédiat
+ER-0065,Migraines sévères et intractables,Neurologique,✅ Routiniers,< 90 min
+ER-0135,Intoxication médicamenteuse volontaire,Psychiatrique / Toxicologie,⚡ Urgents,< 30 min
+ER-0093,Coupure superficielle au doigt (Sutures),Traumatisme,⚡ Urgents,< 30 min
+ER-0101,Abcès cutané avec suppuration,Dermatologique,⚡ Urgents,< 30 min
+ER-0033,Congestion nasale sévère,Respiratoire,✅ Routiniers,< 90 min
+ER-0026,Vomissements et déshydratation modérée,Digestif,⚡ Urgents,< 30 min
+ER-0003,Palpitations cardiaques rapides,Cardiovasculaire,Critiques,Immédiat
+ER-0106,Éruption cutanée généralisée,Dermatologique,✅ Routiniers,< 120 min
+ER-0057,Céphalées avec raideur de la nuque,Neurologique,Critiques,Immédiat
+ER-0150,Intoxication alcoolique sévère,Psychiatrique / Toxicologie,⚡ Urgents,< 30 min
+ER-0133,Contracture musculaire sévère,Musculosquelettique,⚡ Urgents,< 60 min
+ER-0040,Congestion nasale sévère,Respiratoire,Critiques,Immédiat
+ER-0091,Fracture ouverte de la jambe,Traumatisme,⚡ Urgents,< 30 min
+ER-0044,Difficulté respiratoire sévère (Détresse),Respiratoire,⚡ Urgents,< 15 min
+ER-0013,Syncope et vertiges,Cardiovasculaire,Critiques,Immédiat
+ER-0078,Fièvre haute persistante (> 39°C),Infectieux,✅ Routiniers,< 90 min
+ER-0068,Fièvre haute persistante (> 39°C),Infectieux,✅ Routiniers,< 90 min
+ER-0034,Toux avec expectoration sanguinolente,Respiratoire,⚡ Urgents,< 15 min
+ER-0038,Difficulté respiratoire sévère (Détresse),Respiratoire,⚡ Urgents,< 15 min
+ER-0043,Congestion nasale sévère,Respiratoire,⚡ Urgents,< 15 min
+ER-0069,Infection urinaire avec fièvre,Infectieux,✅ Routiniers,< 90 min
+ER-0012,Syncope et vertiges,Cardiovasculaire,Critiques,Immédiat
+ER-0143,Comportement suicidaire,Psychiatrique / Toxicologie,⚡ Urgents,< 30 min
+ER-0158,Certificat médical,Administratif,✅ Routiniers,< 120 min
+ER-0064,Tremblements et spasmes,Neurologique,⚡ Urgents,< 15 min
+ER-0008,Syncope et vertiges,Cardiovasculaire,⚡ Urgents,< 15 min
+ER-0103,Urticaire sévère et prurit intense,Dermatologique,✅ Routiniers,< 120 min
+ER-0086,Brûlure thermique simple au bras,Traumatisme,⚡ Urgents,< 30 min
+ER-0050,Accident Vasculaire Cérébral suspecté (AVC),Neurologique,✅ Routiniers,< 90 min
+ER-0024,Douleur abdominale basse droite intense,Digestif,Critiques,Immédiat
+ER-0096,Entorse de la cheville avec gonflement,Traumatisme,Critiques,Immédiat
+ER-0052,Accident Vasculaire Cérébral suspecté (AVC),Neurologique,⚡ Urgents,< 15 min
+ER-0084,Fracture fermée du poignet,Traumatisme,⚡ Urgents,< 30 min
+ER-0088,Brûlure chimique cutanée,Traumatisme,Critiques,Immédiat
+ER-0082,Suspicion de méningite,Infectieux,✅ Routiniers,< 90 min
+ER-0130,Douleur au cou avec raideur,Musculosquelettique,✅ Routiniers,< 90 min
+ER-0147,Consommation de substances illicites,Psychiatrique / Toxicologie,Critiques,Immédiat
+ER-0152,Renouvellement d'ordonnance,Administratif,✅ Routiniers,< 120 min
+ER-0014,Douleur thoracique atypique,Cardiovasculaire,⚡ Urgents,< 15 min
+ER-0060,Migraines sévères et intractables,Neurologique,⚡ Urgents,< 15 min
+ER-0148,Intoxication médicamenteuse volontaire,Psychiatrique / Toxicologie,Critiques,Immédiat
+ER-0141,Intoxication alcoolique sévère,Psychiatrique / Toxicologie,Critiques,Immédiat
+ER-0010,Douleur thoracique aiguë radiative,Cardiovasculaire,Critiques,Immédiat
+ER-0009,Douleur thoracique aiguë radiative,Cardiovasculaire,Critiques,Immédiat
+ER-0005,Douleur thoracique atypique,Cardiovasculaire,Critiques,Immédiat
+ER-0006,Douleur thoracique atypique,Cardiovasculaire,⚡ Urgents,< 15 min
+ER-0154,Certificat médical,Administratif,✅ Routiniers,< 120 min
+ER-0132,Contracture musculaire sévère,Musculosquelettique,⚡ Urgents,< 60 min
+ER-0146,Intoxication médicamenteuse volontaire,Psychiatrique / Toxicologie,Critiques,Immédiat

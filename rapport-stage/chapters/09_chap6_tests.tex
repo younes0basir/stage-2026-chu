@@ -1,0 +1,123 @@
+\chapter{Tests, validation et résultats}
+
+\section{Introduction}
+
+Ce chapitre présente la stratégie de test, les tests fonctionnels, le test de circuit complet et les résultats de fiabilité (faithfulness) du triage IA.
+
+\section{Stratégie de test}
+
+Approche combinée :
+\begin{itemize}
+    \item tests manuels par rôle (réception, infirmier, médecin) ;
+    \item scripts automatisés Node.js (\texttt{benchmark-triage.js}, \texttt{test-circuit-complet.js}) ;
+    \item vérification des événements Socket.IO et de l'intégrité base de données.
+\end{itemize}
+
+\section{Tests fonctionnels}
+
+\subsection{Tests d'authentification}
+Connexion, redirection par rôle, rejet token invalide, compte désactivé.
+
+\subsection{Tests de gestion des patients}
+Création, recherche, modification, génération code unique de visite.
+
+\subsection{Tests du triage}
+Proposition IA à la création de visite, validation infirmière, override avec \texttt{ai\_accepted = false}.
+
+\subsection{Tests de la file d'attente}
+Insertion par zone/priorité, appel patient, réorganisation positions.
+
+\subsection{Tests d'affectation des ressources}
+Affectation lit/salle, libération automatique à la clôture.
+
+\subsection{Tests d'orientation}
+Réaffectation médecin : zone mise à jour, statut \texttt{triaged}, patient réinséré en queue.
+
+\subsection{Tests des consultations}
+Démarrage, clôture avec diagnostic et issue, liste consultations actives.
+
+\subsection{Tests du suivi patient}
+Accès par code unique, arrêt polling sur statuts terminaux.
+
+\section{Tests de synchronisation temps réel}
+
+Vérification de la réception des événements \texttt{queue:updated} et \texttt{visit:status\_changed} sur les dashboards connectés après une réaffectation ou un appel patient.
+
+\section{Tests du workflow complet}
+
+Le workflow complet testé couvre l'enchaînement suivant :
+
+\textbf{Enregistrement $\rightarrow$ Triage $\rightarrow$ File d'attente $\rightarrow$ Orientation $\rightarrow$ Consultation $\rightarrow$ Sortie ou réaffectation}
+
+\subsection{Étape 1 — Enregistrement}
+Création patient et visite avec motif de consultation.
+
+\subsection{Étape 2 — Triage IA}
+Proposition automatique de priorité et de zone, enregistrement \texttt{ai\_triage}.
+
+\subsection{Étape 3 — Validation infirmière}
+Validation ou correction, insertion en file d'attente.
+
+\subsection{Étape 4 — Consultation}
+Démarrage consultation, affectation ressource, examen clinique.
+
+\subsection{Étape 5 — Réaffectation (si nécessaire)}
+Transfert inter-zones via \texttt{visitReassignService}, vérification réinsertion queue.
+
+\subsection{Script automatisé \texttt{test-circuit-complet.js}}
+\begin{itemize}
+    \item crée patient + visite en transaction ;
+    \item simule triage IA, validation infirmière, consultation active ;
+    \item exécute réaffectation Médecine $\rightarrow$ Chirurgie ;
+    \item vérifie 12 assertions (zone, statut, queue, consultation, ressource, logs) ;
+    \item annule la transaction (aucune donnée persistée).
+\end{itemize}
+
+\textbf{Résultat} : PASS — 12 vérifications OK.
+
+\section{Problèmes rencontrés et solutions apportées}
+
+\begin{itemize}
+    \item \textbf{Transfer terminal} : l'ancien endpoint mettait \texttt{status = transferred} et sortait le patient du circuit $\rightarrow$ corrigé par \texttt{visitReassignService} (statut \texttt{triaged}, réinsertion queue).
+    \item \textbf{Précision priorité IA} : 71,5\,\% seulement $\rightarrow$ supervision infirmier + réaffectation médecin.
+    \item \textbf{Encodage zones} : noms de zones en base avec caractères accentués $\rightarrow$ tests adaptés avec recherche ILIKE.
+\end{itemize}
+
+\section{Résultats obtenus}
+
+Benchmark faithfulness (\texttt{npm run test:triage}) sur 158 cas cliniques :
+
+\begin{table}[H]
+\centering
+\caption{Résultats de l'évaluation de fiabilité du triage IA}
+\label{tab:triage_faithfulness}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Indicateur} & \textbf{Valeur} \\
+\hline
+Taille du dataset & 158 cas \\
+\hline
+Taux de correspondance & 100\,\% \\
+\hline
+Précision zone (faithfulness) & 100\,\% \\
+\hline
+Précision priorité & 71,5\,\% \\
+\hline
+Test circuit réaffectation & 12/12 OK \\
+\hline
+\end{tabular}
+\end{table}
+
+La précision parfaite sur la zone confirme la pertinence de l'orientation spécialisée. La priorité reste perfectible, justifiant la supervision humaine à deux niveaux.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : resultats_tests.png
+    \IfFileExists{images/resultats_tests.png}{\includegraphics[width=0.8\textwidth]{images/resultats_tests.png}}{\fbox{\parbox{0.8\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/resultats\_tests.png}\vspace{1.5cm}}}}
+    \caption{Captures des scripts de test — bench triage et circuit complet}
+    \label{fig:resultats_tests}
+\end{figure}
+
+\section{Conclusion}
+
+Les tests valident le bon fonctionnement du circuit patient et mesurent la fiabilité du triage IA. Le chapitre suivant dresse le bilan du projet et les perspectives.

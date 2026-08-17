@@ -1,0 +1,48 @@
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+\section{Contexte général}
+
+Les services des urgences hospitaliers constituent des maillons essentiels du système de santé, assurant la prise en charge immédiate des patients en situation critique. Le Centre Hospitalier Universitaire Hassan II de Fès, établissement de référence régional, accueille quotidiennement un volume important de patients nécessitant une organisation rigoureuse des flux, des ressources et du personnel.
+
+Face à la complexité croissante des prises en charge et à l'augmentation des afflux, l'optimisation numérique des processus d'urgence est devenue une nécessité pour améliorer la qualité des soins et réduire les temps d'attente.
+
+\section{Problématique}
+
+La problématique centrale peut être formulée ainsi : \textit{Comment optimiser la gestion du service des urgences du CHU Hassan II à travers une plateforme numérique permettant une vision en temps réel, une meilleure coordination entre acteurs et une allocation optimale des ressources, tout en garantissant la fiabilité des décisions d'orientation ?}
+
+Les difficultés identifiées incluent l'absence de visibilité en temps réel, la gestion dispersée des informations, les délais de coordination entre réceptionnistes, infirmiers et médecins, ainsi que l'absence d'outils d'aide à la décision pour le triage.
+
+\section{Objectifs du projet}
+
+Les objectifs du projet PICU (Plateforme Intelligente de Coordination des Urgences) sont :
+\begin{itemize}
+    \item centraliser la gestion des patients, des visites, des ressources et du personnel ;
+    \item offrir une vision en temps réel de l'activité du service ;
+    \item intégrer un triage assisté par IA avec validation humaine ;
+    \item permettre la réaffectation médicale en cas d'erreur d'orientation ;
+    \item garantir la traçabilité et la fiabilité du circuit patient.
+\end{itemize}
+
+\section{Solution proposée}
+
+PICU est une application web client-serveur développée avec React (frontend), Node.js/Express (backend) et PostgreSQL (base de données). Elle propose des tableaux de bord par rôle, une file d'attente dynamique, un module de triage intelligent et une communication temps réel via Socket.IO.
+
+\section{Méthodologie adoptée}
+
+Le projet a été mené selon une approche itérative : analyse du cahier des charges, modélisation UML, conception de l'architecture, développement incrémental des modules, tests fonctionnels et automatisés, puis rédaction du rapport. La qualité est assurée par des tests de circuit complet et un benchmark de fiabilité (faithfulness) du triage IA.
+
+\section{Organisation du rapport}
+
+Ce rapport est structuré en sept chapitres :
+\begin{itemize}
+    \item \textbf{Chapitre 1} : Contexte général et étude de l'existant au CHU Hassan II ;
+    \item \textbf{Chapitre 2} : Analyse et spécification des besoins ;
+    \item \textbf{Chapitre 3} : Conception et architecture de la solution ;
+    \item \textbf{Chapitre 4} : Réalisation et implémentation ;
+    \item \textbf{Chapitre 5} : Intelligence artificielle et triage intelligent ;
+    \item \textbf{Chapitre 6} : Tests, validation et résultats ;
+    \item \textbf{Chapitre 7} : Bilan et perspectives.
+\end{itemize}
+
+Le document se termine par une conclusion générale, une bibliographie, une webographie et des annexes.

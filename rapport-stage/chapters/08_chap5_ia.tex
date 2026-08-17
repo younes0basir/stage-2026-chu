@@ -1,0 +1,79 @@
+\chapter{Intelligence artificielle et triage intelligent}
+
+\section{Introduction}
+
+Ce chapitre détaille le module de triage assisté par IA, son intégration dans PICU et les mécanismes de supervision humaine.
+
+\section{Motivation et objectifs de l'utilisation de l'IA}
+
+Le triage est un goulot d'étranglement aux urgences. L'IA vise à accélérer la proposition initiale de priorité et de zone, réduire la charge cognitive de l'infirmier et standardiser les orientations, sans remplacer la décision clinique.
+
+\section{Principe du triage assisté par IA}
+
+À partir du motif de consultation et des symptômes saisis, le système produit une recommandation structurée : priorité (P1--P5), zone (Médecine, Chirurgie, etc.), score de confiance et justification textuelle.
+
+\section{Fonctionnement du module de triage}
+
+\subsection{Collecte des informations}
+Motif principal (\texttt{chief\_complaint}), symptômes structurés, informations complémentaires.
+
+\subsection{Analyse des informations}
+\begin{enumerate}
+    \item \textbf{Fast lookup} : correspondance floue avec \texttt{urgences\_dataset\_expanded.csv} (158 cas) ;
+    \item \textbf{Règles cliniques} : trauma $\rightarrow$ Chirurgie, pédiatrie $\rightarrow$ Pédiatrie, etc. ;
+    \item \textbf{LLM} : affinage via API NVIDIA/OpenAI-compatible (\texttt{aiTriageService.js}).
+\end{enumerate}
+
+\subsection{Évaluation de la priorité}
+Mapping des niveaux d'urgence du dataset vers P1--P5 (Critiques $\rightarrow$ P1, Urgents $\rightarrow$ P2, Routiniers $\rightarrow$ P4).
+
+\subsection{Transmission du résultat}
+Enregistrement dans \texttt{ai\_triage} et affichage sur le dashboard infirmier.
+
+\section{Interaction entre l'IA et le personnel médical}
+
+\begin{itemize}
+    \item \textbf{Infirmier} : valide (\texttt{ai\_accepted = true}) ou corrige la proposition ;
+    \item \textbf{Médecin} : réaffecte vers une autre spécialité si l'orientation est incorrecte ;
+    \item \textbf{Traçabilité} : chaque décision est journalisée dans \texttt{patient\_event\_logs}.
+\end{itemize}
+
+\section{Mécanisme de fallback}
+
+Si le fast lookup ne trouve pas de correspondance (similarité $<$ 0,3), le système bascule sur les règles cliniques puis sur le LLM. En cas d'échec API, les règles déterministes assurent une recommandation minimale.
+
+\section{Intégration du modèle IA dans la plateforme}
+
+Le service \texttt{getTriageRecommendation()} est appelé à la création de visite (\texttt{routes/visits.js}). Le frontend affiche la source du triage via \texttt{TriageSourceBadge}.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : triage_ia.png
+    \IfFileExists{images/triage_ia.png}{\includegraphics[width=0.9\textwidth]{images/triage_ia.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/triage\_ia.png}\vspace{1.5cm}}}}
+    \caption{Proposition de triage IA affichée au personnel infirmier}
+    \label{fig:triage_ia}
+\end{figure}
+
+\section{Exemple de scénario de triage}
+
+\textbf{Cas} : « Fracture ouverte de la jambe » après accident.
+
+\begin{enumerate}
+    \item IA propose : priorité P2, zone Chirurgie ;
+    \item Infirmier valide la proposition ;
+    \item Patient inséré en file Chirurgie ;
+    \item Si erreur (orienté Médecine par erreur) : médecin réaffecte vers Chirurgie avec motif.
+\end{enumerate}
+
+\section{Limites et précautions}
+
+\begin{itemize}
+    \item l'IA peut se tromper sur la priorité (71,5\,\% de précision mesurée) ;
+    \item la validation infirmière et la réaffectation médicale sont obligatoires comme filets de sécurité ;
+    \item le module ne remplace pas l'examen clinique ;
+    \item les données patients restent sous contrôle du personnel autorisé.
+\end{itemize}
+
+\section{Conclusion}
+
+Le triage IA accélère l'orientation initiale tout en restant sous supervision humaine. Le chapitre suivant présente les tests et la validation de fiabilité.

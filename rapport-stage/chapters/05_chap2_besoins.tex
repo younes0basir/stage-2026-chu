@@ -1,0 +1,140 @@
+\chapter{Analyse et spécification des besoins}
+
+\section{Introduction}
+
+Ce chapitre traduit les besoins identifiés en exigences fonctionnelles et non fonctionnelles. Il présente les acteurs du système, les cas d'utilisation principaux et le diagramme associé.
+
+\section{Identification des acteurs}
+
+\subsection{Réceptionniste}
+Enregistre les patients, crée les visites, gère la file d'attente et appelle les patients.
+
+\subsection{Infirmier}
+Effectue ou valide le triage, corrige les propositions IA, affecte les ressources et surveille l'occupation.
+
+\subsection{Médecin}
+Consulte les patients, réalise les consultations, prescrit les traitements et peut réaffecter un patient vers une autre spécialité.
+
+\subsection{Chef de service}
+Supervise l'activité globale, consulte les statistiques et coordonne les équipes.
+
+\subsection{Administrateur}
+Gère les utilisateurs, les rôles, les ressources et la configuration système.
+
+\subsection{Patient}
+Bénéficiaire du service ; peut suivre son parcours via un code unique (application mobile).
+
+\section{Besoins fonctionnels}
+
+\subsection{Authentification et gestion des rôles}
+Connexion sécurisée (JWT), contrôle d'accès par rôle (RBAC), gestion des comptes utilisateurs.
+
+\subsection{Gestion des patients}
+Création, recherche, modification et historique des dossiers patients.
+
+\subsection{Gestion des visites}
+Enregistrement des arrivées, suivi des statuts (\texttt{waiting}, \texttt{triaged}, \texttt{in\_treatment}, etc.), code unique de suivi.
+
+\subsection{Triage assisté par IA}
+Proposition automatique de priorité et de zone ; enregistrement dans \texttt{ai\_triage}.
+
+\subsection{Gestion de la file d'attente}
+Insertion, réorganisation et appel des patients par zone et priorité.
+
+\subsection{Gestion des salles et des ressources}
+Visualisation, affectation et libération des salles, lits et espaces d'urgence.
+
+\subsection{Orientation des patients}
+Affectation à une zone spécialisée ; réaffectation médicale inter-zones avec motif obligatoire.
+
+\subsection{Gestion des consultations}
+Démarrage, suivi et clôture des consultations médicales avec diagnostic et issue.
+
+\subsection{Suivi du patient}
+Suivi en temps réel du parcours via code unique (web et mobile).
+
+\subsection{Tableaux de bord et supervision}
+Interfaces adaptées à chaque rôle avec indicateurs en temps réel.
+
+\section{Besoins non fonctionnels}
+
+\subsection{Sécurité}
+Authentification JWT, hachage bcrypt, RBAC, validation serveur, protection des données médicales.
+
+\subsection{Performance}
+Réponses API rapides, mises à jour temps réel sans rechargement de page.
+
+\subsection{Disponibilité}
+Système conçu pour fonctionner en continu (service 24h/24).
+
+\subsection{Fiabilité}
+Intégrité des données (contraintes SQL), traçabilité (\texttt{patient\_event\_logs}), tests automatisés de faithfulness du triage IA et de circuit complet.
+
+\subsection{Ergonomie}
+Interfaces intuitives, tableaux de bord par rôle, design Material 3 / TailwindCSS.
+
+\subsection{Évolutivité}
+Architecture modulaire (services backend séparés), API REST extensible.
+
+\section{Diagramme de cas d'utilisation}
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : use_case_diagram.png
+    \IfFileExists{images/use_case_diagram.png}{\includegraphics[width=0.9\textwidth]{images/use_case_diagram.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/use\_case\_diagram.png}\vspace{1.5cm}}}}
+    \caption{Diagramme de cas d'utilisation de PICU}
+    \label{fig:use_case_diagram}
+\end{figure}
+
+\section{Description des principaux cas d'utilisation}
+
+\subsubsection{UC1 — Authentification}
+\textbf{Acteur} : Tous les utilisateurs.
+
+\textbf{Description} : Connexion par email et mot de passe, génération d'un token JWT, redirection vers le tableau de bord adapté au rôle.
+
+\textbf{Scénario nominal} : saisie identifiants $\rightarrow$ vérification $\rightarrow$ émission JWT $\rightarrow$ redirection dashboard.
+
+\subsubsection{UC2 — Gestion des patients}
+\textbf{Acteur} : Réceptionniste, Administrateur.
+
+\textbf{Description} : Enregistrement d'un nouveau patient ou recherche d'un dossier existant, création de visite avec code unique.
+
+\subsubsection{UC3 — Triage infirmier}
+\textbf{Acteur} : Infirmier.
+
+\textbf{Description} : Évaluation clinique, attribution de la priorité P1--P5, orientation vers une zone, validation ou correction de la proposition IA.
+
+\subsubsection{UC4 — Triage assisté par IA}
+\textbf{Acteur} : Système (IA), Infirmier.
+
+\textbf{Description} : Analyse automatique du motif, proposition de priorité et de zone, enregistrement dans \texttt{ai\_triage}, affichage sur le dashboard infirmier.
+
+\subsubsection{UC5 — Gestion des ressources}
+\textbf{Acteur} : Infirmier, Médecin, Administrateur.
+
+\textbf{Description} : Consultation de l'état des salles et lits, affectation à un patient, libération après consultation ou réaffectation.
+
+\subsubsection{UC6 — Consultation médicale}
+\textbf{Acteur} : Médecin.
+
+\textbf{Description} : Examen du patient, saisie du diagnostic, prescription, clôture avec issue (sortie, hospitalisation, transfert).
+
+\subsubsection{UC7 — Réaffectation médicale}
+\textbf{Acteur} : Médecin.
+
+\textbf{Description} : Correction d'une erreur d'orientation IA ou clinique. Le système clôture la consultation, libère la ressource, met à jour la zone, réinsère le patient en file d'attente et journalise l'événement (\texttt{doctor\_reassign}).
+
+\subsubsection{UC8 — Suivi patient par code unique}
+\textbf{Acteur} : Patient.
+
+\textbf{Description} : Consultation du statut de la visite via le code unique sur l'interface web ou l'application mobile Expo.
+
+\subsubsection{UC9 — Supervision chef de service}
+\textbf{Acteur} : Chef de service.
+
+\textbf{Description} : Consultation des statistiques d'occupation, de la répartition par zone et de l'activité des équipes.
+
+\section{Conclusion}
+
+Les besoins fonctionnels et non fonctionnels couvrent l'ensemble du parcours patient. Le chapitre suivant présente la conception technique et l'architecture de PICU.

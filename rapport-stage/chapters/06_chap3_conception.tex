@@ -1,0 +1,132 @@
+\chapter{Conception et architecture de la solution}
+
+\section{Introduction}
+
+Ce chapitre présente l'architecture de PICU, la conception de la base de données, le module IA et la communication temps réel, ainsi que les diagrammes UML.
+
+\section{Architecture générale}
+
+PICU suit une architecture client-serveur en trois couches :
+\begin{enumerate}
+    \item \textbf{Présentation} : React 19 + Vite + TailwindCSS ;
+    \item \textbf{Application} : Node.js + Express.js (API REST + Socket.IO) ;
+    \item \textbf{Données} : PostgreSQL.
+\end{enumerate}
+
+\section{Architecture fonctionnelle}
+
+Les modules fonctionnels sont : authentification, gestion patients/visites, triage IA, file d'attente, ressources, consultations, orientation/réaffectation, tableaux de bord et suivi patient.
+
+\section{Architecture technique}
+
+\subsection{Architecture Frontend}
+Application React organisée en pages par rôle (\texttt{DoctorDashboard}, \texttt{NurseDashboard}, etc.), services API (\texttt{api.js}), contextes React (\texttt{AuthContext}, \texttt{AppContext}).
+
+\subsection{Architecture Backend}
+Routes Express modulaires (\texttt{visits.js}, \texttt{triage.js}, \texttt{queue.js}, \texttt{consultations.js}), services métier (\texttt{aiTriageService.js}, \texttt{visitReassignService.js}, \texttt{queueService.js}), middleware JWT et RBAC.
+
+\subsection{Architecture de la base de données}
+PostgreSQL relationnel avec contraintes d'intégrité, clés étrangères et journal d'audit.
+
+\subsection{Communication Frontend / Backend}
+Requêtes HTTP REST (JSON) + WebSocket Socket.IO pour les mises à jour temps réel.
+
+\section{Conception de la base de données}
+
+\subsection{Modèle conceptuel de données}
+Entités principales : User, Patient, EmergencyVisit, Zone, Resource, Consultation, Queue, AiTriage, NurseTriage.
+
+\subsection{Modèle logique de données}
+Implémentation PostgreSQL avec tables normalisées (3FN).
+
+\subsection{Principales entités}
+\texttt{users}, \texttt{patients}, \texttt{emergency\_visits}, \texttt{zones}, \texttt{resources}, \texttt{consultations}, \texttt{queue}, \texttt{ai\_triage}, \texttt{nurse\_triage}, \texttt{patient\_event\_logs}.
+
+\subsection{Relations entre les entités}
+Patient $\rightarrow$ Visites (1-N) ; Visite $\rightarrow$ Consultations (1-N) ; Zone $\rightarrow$ Resources (1-N) ; Visite $\rightarrow$ Queue (1-1).
+
+\begin{table}[H]
+\centering
+\caption{Dictionnaire de données — extrait}
+\label{tab:data_dictionary}
+\small
+\begin{tabular}{|l|l|p{5.5cm}|}
+\hline
+\textbf{Table} & \textbf{Colonne} & \textbf{Description} \\
+\hline
+emergency\_visits & zone\_id & Zone assignée (FK) \\
+& status & Statut de la visite \\
+& transferred\_to\_zone\_id & Zone de réaffectation \\
+\hline
+ai\_triage & priority & Priorité proposée (P1--P5) \\
+& zone\_id & Zone proposée \\
+& confidence & Score de confiance \\
+\hline
+nurse\_triage & ai\_accepted & Validation IA par infirmier \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Conception du module d'intelligence artificielle}
+
+\subsection{Architecture du triage intelligent}
+Cascade : fast lookup (CSV) $\rightarrow$ règles cliniques $\rightarrow$ LLM (NVIDIA/OpenAI-compatible).
+
+\subsection{Flux de traitement}
+Motif saisi $\rightarrow$ analyse $\rightarrow$ proposition priorité/zone $\rightarrow$ enregistrement \texttt{ai\_triage} $\rightarrow$ validation infirmière.
+
+\subsection{Interaction IA / système}
+L'IA écrit dans \texttt{ai\_triage} ; le triage infirmier peut overrider ; le médecin peut réaffecter via \texttt{visitReassignService}.
+
+\subsection{Validation humaine}
+Double niveau : infirmier (triage) et médecin (réaffectation). Toutes les actions sont tracées dans \texttt{patient\_event\_logs}.
+
+\section{Communication temps réel}
+
+\subsection{Principe de fonctionnement de Socket.IO}
+Canal bidirectionnel entre serveur Express et clients React.
+
+\subsection{Événements temps réel}
+\texttt{queue:updated}, \texttt{visit:status\_changed}, \texttt{dashboard:snapshot}.
+
+\subsection{Synchronisation des interfaces}
+Tous les dashboards se mettent à jour sans rechargement lors d'un appel patient, d'une réaffectation ou d'une libération de ressource.
+
+\section{Diagrammes de conception}
+
+\subsection{Diagrammes de séquence}
+Flux enregistrement patient : Réceptionniste $\rightarrow$ Frontend $\rightarrow$ API $\rightarrow$ PostgreSQL.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : sequence_diagram.png
+    \IfFileExists{images/sequence_diagram.png}{\includegraphics[width=0.9\textwidth]{images/sequence_diagram.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/sequence\_diagram.png}\vspace{1.5cm}}}}
+    \caption{Diagramme de séquence — Enregistrement d'un patient}
+    \label{fig:sequence_diagram}
+\end{figure}
+
+\subsection{Diagrammes d'activité}
+Flux triage : arrivée $\rightarrow$ IA $\rightarrow$ validation infirmier $\rightarrow$ file d'attente $\rightarrow$ consultation $\rightarrow$ sortie ou réaffectation.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : activity_diagram.png
+    \IfFileExists{images/activity_diagram.png}{\includegraphics[width=0.9\textwidth]{images/activity_diagram.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/activity\_diagram.png}\vspace{1.5cm}}}}
+    \caption{Diagramme d'activité — Circuit de triage et de prise en charge}
+    \label{fig:activity_diagram}
+\end{figure}
+
+\subsection{Diagramme de classes}
+Classes principales : User, Patient, EmergencyVisit, Zone, Resource, Consultation (voir annexe A).
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : class_diagram.png
+    \IfFileExists{images/class_diagram.png}{\includegraphics[width=0.9\textwidth]{images/class_diagram.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/class\_diagram.png}\vspace{1.5cm}}}}
+    \caption{Diagramme de classes de PICU}
+    \label{fig:class_diagram}
+\end{figure}
+
+\section{Conclusion}
+
+La conception de PICU repose sur une architecture modulaire, une base de données normalisée et un module IA supervisé. Le chapitre suivant détaille l'implémentation concrète.

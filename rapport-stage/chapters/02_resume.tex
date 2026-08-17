@@ -1,0 +1,33 @@
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Ce rapport de stage présente le développement de PICU (Plateforme Intelligente de Coordination des Urgences), une application web conçue pour améliorer la gestion des urgences au sein du Centre Hospitalier Universitaire Hassan II de Fès. 
+
+Le projet vise à répondre aux défis organisationnels rencontrés dans le service des urgences, notamment la gestion des flux de patients, l'optimisation de l'occupation des ressources et la coordination du personnel médical. PICU propose une solution numérique permettant une gestion centralisée et en temps réel des différentes composantes du service des urgences.
+
+L'application développée offre des fonctionnalités de gestion des patients, des salles, des lits, des ressources matérielles et du personnel médical. Elle intègre un module de triage assisté par intelligence artificielle (priorité et orientation vers une zone spécialisée), complété par une supervision humaine : l'infirmier valide ou corrige la proposition de l'IA, et le médecin peut réaffecter un patient vers une autre spécialité en cas d'erreur d'orientation. Des scripts automatisés évaluent la fiabilité du triage (faithfulness) et la cohérence du circuit patient.
+
+Elle permet également un suivi en temps réel de l'occupation des différentes zones du service des urgences et fournit des tableaux de bord adaptés aux différents rôles (administrateur, médecin, infirmier, réceptionniste).
+
+D'un point de vue technique, le projet repose sur une architecture client-serveur moderne. Le frontend est développé avec React 19, Vite et TailwindCSS, tandis que le backend utilise Node.js, Express.js et PostgreSQL comme base de données relationnelle. L'authentification est assurée par des tokens JWT et l'architecture suit les principes MVC avec une API RESTful.
+
+Ce rapport s'articule autour de sept chapitres. Le premier présente le contexte du CHU Hassan II et l'étude de l'existant. Le deuxième détaille l'analyse et la spécification des besoins. Le troisième expose la conception et l'architecture. Le quatrième traite de la réalisation et de l'implémentation. Le cinquième approfondit l'intelligence artificielle et le triage intelligent. Le sixième présente les tests, la validation et les résultats de fiabilité. Le septième dresse le bilan et les perspectives. Le document se termine par une conclusion générale, une bibliographie, une webographie et des annexes.
+
+\textbf{Mots-clés :} PICU, Urgences, Gestion hospitalière, Triage IA, Supervision humaine, Fiabilité, React, Node.js, PostgreSQL
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This internship report presents the development of PICU (Intelligent Emergency Coordination Platform), a web application designed to improve emergency department management at the Hassan II University Hospital Center in Fez.
+
+The project aims to address organizational challenges encountered in the emergency department, including patient flow management, resource occupancy optimization, and medical staff coordination. PICU offers a digital solution for centralized and real-time management of the various components of the emergency department.
+
+The developed application provides features for patient management, rooms, beds, material resources, and medical staff. It integrates an AI-assisted triage module (priority and routing to a medical zone), complemented by human supervision: nurses validate or override AI recommendations, and doctors can reassign patients to another specialty when orientation errors occur. Automated scripts evaluate triage reliability (faithfulness) and end-to-end patient flow consistency.
+
+It also enables real-time monitoring of occupancy in different emergency department zones and provides role-specific dashboards (administrator, doctor, nurse, receptionist).
+
+From a technical perspective, the project is based on a modern client-server architecture. The frontend is developed with React 19, Vite, and TailwindCSS, while the backend uses Node.js, Express.js, and PostgreSQL as a relational database. Authentication is ensured by JWT tokens and the architecture follows MVC principles with a RESTful API.
+
+This report is organized around seven chapters. The first presents the context of Hassan II University Hospital and the existing system study. The second details needs analysis and specification. The third covers design and architecture. The fourth addresses implementation. The fifth focuses on artificial intelligence and intelligent triage. The sixth presents tests, validation and reliability results. The seventh provides assessment and perspectives. The document ends with a general conclusion, bibliography, webography and appendices.
+
+\textbf{Keywords:} PICU, Emergency Department, Hospital Management, AI Triage, Human Supervision, Reliability, React, Node.js, PostgreSQL

@@ -1,0 +1,57 @@
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+
+\section{Annexe A — Diagrammes UML}
+
+Diagrammes de cas d'utilisation, de séquence, d'activité et de classes réalisés avec Draw.io. Voir figures~\ref{fig:use_case_diagram},~\ref{fig:sequence_diagram} et~\ref{fig:class_diagram} (chapitres 2 et 3).
+
+\section{Annexe B — Modèle de base de données}
+
+Schéma complet PostgreSQL disponible dans \texttt{backend/db.sql} et les migrations \texttt{backend/migrations/}. Le dictionnaire de données est présenté au tableau~\ref{tab:data_dictionary} (chapitre 3).
+
+\section{Annexe C — Documentation des API}
+
+Liste complète des endpoints REST documentée dans \texttt{backend/API\_LIST.md}. Endpoints principaux :
+\begin{itemize}
+    \item \texttt{POST /api/auth/login} — Authentification
+    \item \texttt{POST /api/patients} — Création patient
+    \item \texttt{POST /api/visits} — Création visite + triage IA
+    \item \texttt{POST /api/triage/nurse} — Validation triage infirmier
+    \item \texttt{POST /api/visits/:id/transfer} — Réaffectation médicale
+    \item \texttt{GET /api/queue} — File d'attente
+    \item \texttt{POST /api/resources/assign} — Affectation ressource
+    \item \texttt{POST /api/consultations} — Démarrage consultation
+    \item \texttt{POST /api/consultations/:id/end} — Clôture consultation
+\end{itemize}
+
+\section{Annexe D — Captures d'écran de la plateforme}
+
+Les captures d'écran sont à déposer dans le dossier \texttt{rapport-stage/images/} avec les noms ci-dessous. Elles apparaissent automatiquement dans les figures du rapport (voir figure~\ref{fig:login_screen},~\ref{fig:dashboard_receptionniste},~\ref{fig:dashboard_infirmier},~\ref{fig:dashboard_medecin},~\ref{fig:dashboard_chef},~\ref{fig:dashboard_admin},~\ref{fig:suivi_patient} et~\ref{fig:triage_ia}).
+
+\begin{itemize}
+    \item de \texttt{login\_screen.png} — Page de connexion
+    \item de \texttt{dashboard\_receptionniste.png} — Dashboard Réceptionniste (file d'attente, enregistrement)
+    \item de \texttt{dashboard\_infirmier.png} — Dashboard Infirmier (triage IA, validation)
+    \item de \texttt{dashboard\_medecin.png} — Dashboard Médecin (patients, réaffectation)
+    \item de \texttt{dashboard\_chef.png} — Dashboard Chef de service (statistiques)
+    \item de \texttt{dashboard\_admin.png} — Dashboard Administrateur (utilisateurs, ressources)
+    \item de \texttt{suivi\_patient.png} — Suivi patient (web et mobile Expo)
+    \item de \texttt{triage\_ia.png} — Proposition de triage IA
+    \item de \texttt{resultats\_tests.png} — Résultats des tests automatisés
+\end{itemize}
+
+\section{Annexe E — Scénarios de test}
+
+\paragraph{Benchmark triage (\texttt{npm run test:triage})}
+Commande : \texttt{node benchmark-triage.js}. Mesure la précision zone et priorité sur 158 cas du dataset \texttt{urgences\_dataset\_expanded.csv}.
+
+\paragraph{Test circuit complet (\texttt{npm run test:circuit})}
+Commande : \texttt{node test-circuit-complet.js}. Simule le parcours patient complet avec réaffectation et 12 vérifications en base (transaction annulée).
+
+\paragraph{Scénario de démonstration manuelle}
+\begin{enumerate}
+    \item Créer un patient « Fracture ouverte » et observer la proposition IA
+    \item Valider ou corriger le triage côté infirmier
+    \item Réaffecter vers Chirurgie côté médecin avec motif obligatoire
+    \item Vérifier la réapparition en file d'attente (statut \texttt{triaged})
+\end{enumerate}

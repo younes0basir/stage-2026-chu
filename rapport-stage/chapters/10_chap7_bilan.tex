@@ -1,0 +1,45 @@
+\chapter{Bilan et perspectives}
+
+\section{Bilan du projet}
+
+PICU répond aux besoins de gestion des urgences identifiés au CHU Hassan II : centralisation des données, visibilité temps réel, triage IA supervisé, réaffectation médicale et traçabilité complète. L'architecture React/Node.js/PostgreSQL/Socket.IO s'est révélée adaptée et évolutive.
+
+\section{Apports de la solution}
+
+\begin{itemize}
+    \item réduction des pertes d'information entre acteurs ;
+    \item accélération du triage initial par l'IA ;
+    \item sécurité clinique via validation infirmière et réaffectation médecin ;
+    \item mesure objective de la fiabilité IA (faithfulness) ;
+    \item base pour l'intégration future avec le SIH.
+\end{itemize}
+
+\section{Limites de la plateforme}
+
+\begin{itemize}
+    \item précision priorité IA limitée (71,5\,\%) ;
+    \item pas encore d'intégration avec les systèmes hospitaliers existants ;
+    \item tests automatisés limités aux scripts Node.js (pas de suite Jest complète) ;
+    \item déploiement local uniquement (pas de production cloud).
+\end{itemize}
+
+\section{Perspectives d'amélioration}
+
+\subsection{Amélioration du triage intelligent}
+Enrichir le dataset, affiner le modèle LLM, viser $>$85\,\% de précision priorité.
+
+\subsection{Optimisation de l'orientation}
+Réaffectation médecin $\rightarrow$ médecin, suggestion automatique de zone cible.
+
+\subsection{Amélioration du suivi patient}
+Extension de l'application mobile Expo (notifications push).
+
+\subsection{Intégration avec les systèmes hospitaliers}
+Interopérabilité HL7/FHIR avec le SIH du CHU.
+
+\subsection{Évolution des tableaux de bord}
+Indicateurs avancés : taux d'acceptation IA, taux de réaffectation, temps d'attente par zone.
+
+\section{Conclusion}
+
+PICU constitue une base solide pour la modernisation des urgences au CHU Hassan II. Les perspectives identifiées permettront d'enrichir progressivement la plateforme tout en conservant le principe fondamental : l'IA assiste, l'humain décide.

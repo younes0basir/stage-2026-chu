@@ -1,0 +1,44 @@
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\fancyfoot[C]{Rapport de Stage - PICU}
+
+% Configuration des titres de chapitres
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries\centering}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+% Profondeur de la table des matières (chapitres + sections principales uniquement)
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+
+% Configuration de la table des matières
+\setlength{\cftbeforechapskip}{10pt}
+\setlength{\cftbeforesecskip}{4pt}
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftsecindent}{1.5em}
+
+% Configuration des liens hypertexte
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    citecolor=blue
+}
+
+% Configuration des listes
+\setlist[itemize]{itemsep=5pt}
+\setlist[enumerate]{itemsep=5pt}
+
+% Configuration des légendes
+\captionsetup[figure]{labelfont=bf,textfont=normal}
+\captionsetup[table]{labelfont=bf,textfont=normal}
+
+% Configuration des marges pour les listings
+\lstset{
+    frame=single,
+    frameround=tttt,
+    rulecolor=\color{black!30}
+}

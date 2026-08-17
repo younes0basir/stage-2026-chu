@@ -1,0 +1,93 @@
+\chapter{Contexte général et étude de l'existant}
+
+\section{Introduction}
+
+Ce chapitre situe le projet PICU dans son contexte hospitalier. Il présente le CHU Hassan II de Fès, le fonctionnement actuel du service des urgences, les limites identifiées, la problématique et la solution proposée.
+
+\section{Présentation du CHU Hassan II de Fès}
+
+\subsection{Présentation générale}
+
+Le Centre Hospitalier Universitaire Hassan II de Fès est un établissement public de santé de référence pour la région Fès--Meknès. Il assure des missions de soins, d'enseignement et de recherche, avec un service des urgences accueillant en permanence des patients adultes et pédiatriques.
+
+\subsection{Missions et rôle du CHU}
+
+Le CHU Hassan II remplit trois missions principales :
+\begin{itemize}
+    \item \textbf{Soins} : prise en charge des urgences vitales et non vitales ;
+    \item \textbf{Enseignement} : formation des étudiants en médecine et des internes ;
+    \item \textbf{Recherche} : développement de projets innovants, dont l'informatisation des services cliniques.
+\end{itemize}
+
+\subsection{Présentation du service des urgences}
+
+Le service des urgences est organisé en zones spécialisées : Triage, Déchocage, Pédiatrie, Médecine, Chirurgie et Observation. Chaque zone dispose de salles, de lits et de personnel médical affecté selon les besoins du service.
+
+\section{Fonctionnement actuel du service des urgences}
+
+\subsection{Accueil et enregistrement du patient}
+
+Le réceptionniste enregistre les informations administratives et médicales initiales du patient (identité, motif de consultation, mode d'arrivée). Un dossier est créé ou mis à jour, et le patient est orienté vers le triage.
+
+\subsection{Processus de triage médical}
+
+Une infirmière trieuse évalue la gravité clinique et attribue une priorité (P1 à P5). Dans PICU, une proposition automatique est générée par un module IA à partir du motif, puis validée ou corrigée par l'infirmier.
+
+\subsection{Orientation et prise en charge du patient}
+
+Après triage, le patient est orienté vers une zone spécialisée, appelé depuis la file d'attente, affecté à une ressource (lit/salle) et pris en charge par un médecin. En cas d'erreur d'orientation, le médecin peut réaffecter le patient vers une autre spécialité.
+
+\subsection{Gestion de la file d'attente}
+
+La file d'attente est organisée par zone et par priorité. Les patients sont appelés selon l'ordre clinique (P1 en premier) et la position dans la queue. PICU automatise le suivi de cette file et sa synchronisation entre tous les postes de travail.
+
+\section{Étude de l'existant}
+
+\subsection{Solution et processus existants}
+
+Avant PICU, la gestion reposait sur des processus partiellement manuels : transmission orale des informations, supports papier, outils non intégrés pour les patients et les ressources. Cette dispersion engendre des retards et des risques d'erreurs.
+
+\subsection{Intervention du personnel médical dans le triage}
+
+Le triage reste une responsabilité clinique humaine. L'IA propose une aide à la décision ; l'infirmier valide (\texttt{ai\_accepted}) ou corrige, et le médecin peut réorienter le patient si nécessaire. Cette architecture « IA + supervision humaine » garantit la sécurité du patient.
+
+\subsection{Limites du fonctionnement actuel}
+
+\begin{itemize}
+    \item absence de visibilité en temps réel sur l'occupation des zones ;
+    \item coordination difficile entre acteurs ;
+    \item ressaisies d'informations et pertes de données ;
+    \item absence d'outils d'analyse et de mesure de fiabilité du triage ;
+    \item temps d'attente parfois prolongés par manque de synchronisation.
+\end{itemize}
+
+\section{Problématique}
+
+\textit{Comment concevoir une plateforme numérique intégrée capable d'améliorer la coordination des urgences, d'accélérer le triage par l'IA tout en conservant une validation humaine, et de garantir la fiabilité du circuit patient de l'arrivée à la sortie ?}
+
+\section{Solution proposée}
+
+\subsection{Présentation de la plateforme}
+
+PICU (Plateforme Intelligente de Coordination des Urgences) est une application web centralisée offrant des tableaux de bord par rôle, une gestion unifiée des patients et des ressources, et une communication temps réel.
+
+\subsection{Objectifs de la solution}
+
+\begin{itemize}
+    \item réduire les temps d'attente et améliorer la visibilité ;
+    \item automatiser le triage initial tout en conservant le contrôle humain ;
+    \item tracer toutes les décisions cliniques et organisationnelles ;
+    \item mesurer la fiabilité du module IA par des tests automatisés.
+\end{itemize}
+
+\subsection{Apports de l'intelligence artificielle}
+
+Le module IA propose une priorité (P1--P5) et une zone d'orientation à partir du motif de consultation, via un dataset de référence, des règles cliniques et un modèle de langage. Il accélère le triage sans remplacer la décision médicale.
+
+\subsection{Apports de la gestion en temps réel}
+
+Socket.IO diffuse instantanément les mises à jour de file d'attente, de statuts de visite et d'occupation des ressources à tous les tableaux de bord connectés.
+
+\section{Conclusion}
+
+Ce chapitre a présenté le contexte hospitalier, le fonctionnement actuel des urgences et les limites qui motivent le projet PICU. Le chapitre suivant détaille l'analyse des besoins fonctionnels et non fonctionnels.

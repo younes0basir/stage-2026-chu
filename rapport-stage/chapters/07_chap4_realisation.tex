@@ -1,0 +1,145 @@
+\chapter{Réalisation et implémentation}
+
+\section{Introduction}
+
+Ce chapitre présente l'environnement de développement et l'implémentation des modules principaux de PICU.
+
+\section{Environnement de développement}
+
+\subsection{Technologies utilisées}
+React 19, Vite, TailwindCSS, Node.js, Express.js, PostgreSQL, Socket.IO, JWT, bcrypt, OpenAI SDK (LLM).
+
+\subsection{Outils de développement}
+Visual Studio Code, Git, PostgreSQL local, Chrome/Firefox, Draw.io.
+
+\section{Module d'authentification et gestion des rôles}
+
+Implémenté dans \texttt{routes/auth.js} et \texttt{middleware/auth.js}. Connexion par email/mot de passe, token JWT stocké côté client, middleware \texttt{roleCheck} pour protéger les endpoints.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : login_screen.png
+    \IfFileExists{images/login_screen.png}{\includegraphics[width=0.8\textwidth]{images/login_screen.png}}{\fbox{\parbox{0.8\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/login\_screen.png}\vspace{1.5cm}}}}
+    \caption{Page de connexion de PICU}
+    \label{fig:login_screen}
+\end{figure}
+
+\section{Gestion des patients et des visites}
+
+Routes \texttt{patients.js} et \texttt{visits.js} : CRUD patients, création de visite avec code unique, liste des visites actives, départ patient, réaffectation inter-zones.
+
+\section{Module de triage intelligent}
+
+Service \texttt{aiTriageService.js} invoqué à la création de visite. Résultat stocké dans \texttt{ai\_triage}. Validation infirmière via \texttt{POST /api/triage/nurse} (voir chapitre 5).
+
+\section{Gestion de la file d'attente}
+
+Service \texttt{queueService.js} : insertion, réorganisation et réinsertion après réaffectation. Route \texttt{queue.js} : appel patient, auto-routing vers médecin disponible.
+
+\section{Gestion des ressources}
+
+\subsection{Gestion des salles}
+Ressources de type \texttt{room} avec statut \texttt{available/occupied/maintenance}.
+
+\subsection{Gestion des lits}
+Ressources enfants (\texttt{parent\_resource\_id}) liées aux salles.
+
+\subsection{Affectation des ressources}
+\texttt{POST /api/resources/assign} : lie patient, visite et ressource.
+
+\subsection{Libération des ressources}
+Automatique à la clôture de consultation, au départ ou à la réaffectation médicale.
+
+\section{Gestion de l'orientation des patients}
+
+Endpoint \texttt{POST /api/visits/:id/transfer} via \texttt{visitReassignService.js} :
+\begin{itemize}
+    \item clôture consultation active ;
+    \item libération ressource ;
+    \item mise à jour \texttt{zone\_id}, statut \texttt{triaged} ;
+    \item réinsertion en file d'attente ;
+    \item journalisation \texttt{doctor\_reassign}.
+\end{itemize}
+
+Interface médecin : bouton « Réaffecter » dans \texttt{DoctorPatientsView.jsx} et \texttt{DoctorConsultationsView.jsx}.
+
+\section{Gestion des consultations}
+
+Routes \texttt{consultations.js} : démarrage (\texttt{POST /}), clôture (\texttt{POST /:id/end}), liste des consultations du médecin (\texttt{GET /mine}).
+
+\section{Tableaux de bord}
+
+\subsection{Dashboard Réceptionniste}
+Enregistrement patients, file d'attente, appel et affectation ressources.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : dashboard_receptionniste.png
+    \IfFileExists{images/dashboard_receptionniste.png}{\includegraphics[width=0.9\textwidth]{images/dashboard_receptionniste.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/dashboard\_receptionniste.png}\vspace{1.5cm}}}}
+    \caption{Dashboard Réceptionniste — file d'attente et enregistrement}
+    \label{fig:dashboard_receptionniste}
+\end{figure}
+
+\subsection{Dashboard Infirmier}
+Validation/correction triage IA, gestion ressources, surveillance zones.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : dashboard_infirmier.png
+    \IfFileExists{images/dashboard_infirmier.png}{\includegraphics[width=0.9\textwidth]{images/dashboard_infirmier.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/dashboard\_infirmier.png}\vspace{1.5cm}}}}
+    \caption{Dashboard Infirmier — triage IA et allocation des ressources}
+    \label{fig:dashboard_infirmier}
+\end{figure}
+
+\subsection{Dashboard Médecin}
+Patients actifs, consultations, réaffectation spécialité, sortie patient.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : dashboard_medecin.png
+    \IfFileExists{images/dashboard_medecin.png}{\includegraphics[width=0.9\textwidth]{images/dashboard_medecin.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/dashboard\_medecin.png}\vspace{1.5cm}}}}
+    \caption{Dashboard Médecin — patients actifs et consultations}
+    \label{fig:dashboard_medecin}
+\end{figure}
+
+\subsection{Dashboard Chef de service}
+Statistiques, occupation zones, supervision équipes.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : dashboard_chef.png
+    \IfFileExists{images/dashboard_chef.png}{\includegraphics[width=0.9\textwidth]{images/dashboard_chef.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/dashboard\_chef.png}\vspace{1.5cm}}}}
+    \caption{Dashboard Chef de service — supervision opérationnelle}
+    \label{fig:dashboard_chef}
+\end{figure}
+
+\subsection{Dashboard Administrateur}
+Gestion utilisateurs, ressources, configuration système.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : dashboard_admin.png
+    \IfFileExists{images/dashboard_admin.png}{\includegraphics[width=0.9\textwidth]{images/dashboard_admin.png}}{\fbox{\parbox{0.9\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/dashboard\_admin.png}\vspace{1.5cm}}}}
+    \caption{Dashboard Administrateur — configuration du système}
+    \label{fig:dashboard_admin}
+\end{figure}
+
+\section{Suivi du patient en temps réel}
+
+Page \texttt{PatientTrackingPage.jsx} et application mobile Expo (\texttt{SuiviView.tsx}) : suivi par code unique, statuts terminaux détectés automatiquement.
+
+\begin{figure}[H]
+    \centering
+    % Image à déposer dans rapport-stage/images/ : suivi_patient.png
+    \IfFileExists{images/suivi_patient.png}{\includegraphics[width=0.8\textwidth]{images/suivi_patient.png}}{\fbox{\parbox{0.8\textwidth}{\centering\vspace{1.5cm}À insérer : \texttt{images/suivi\_patient.png}\vspace{1.5cm}}}}
+    \caption{Suivi du patient par code unique}
+    \label{fig:suivi_patient}
+\end{figure}
+
+\section{Synchronisation et notifications en temps réel}
+
+Émission Socket.IO depuis le backend à chaque transition (triage, appel, consultation, réaffectation, libération ressource).
+
+\section{Conclusion}
+
+L'implémentation couvre l'ensemble du parcours patient. Le chapitre suivant approfondit le module d'intelligence artificielle.

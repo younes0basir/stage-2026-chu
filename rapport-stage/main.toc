@@ -1,0 +1,189 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{Remerciements}{1}{chapter*.1}%
+\contentsline {chapter}{Résumé}{2}{chapter*.2}%
+\contentsline {chapter}{Abstract}{4}{chapter*.3}%
+\contentsline {chapter}{Table des mati\`eres}{5}{section*.4}%
+\contentsline {chapter}{Table des figures}{6}{section*.5}%
+\contentsline {chapter}{Liste des tableaux}{7}{section*.6}%
+\contentsline {chapter}{Liste des acronymes}{8}{chapter*.7}%
+\contentsline {chapter}{Introduction générale}{9}{chapter*.8}%
+\contentsline {section}{\numberline {0.1}Contexte général}{9}{section.0.1}%
+\contentsline {section}{\numberline {0.2}Problématique}{9}{section.0.2}%
+\contentsline {section}{\numberline {0.3}Objectifs du projet}{9}{section.0.3}%
+\contentsline {section}{\numberline {0.4}Solution proposée}{10}{section.0.4}%
+\contentsline {section}{\numberline {0.5}Méthodologie adoptée}{10}{section.0.5}%
+\contentsline {section}{\numberline {0.6}Organisation du rapport}{10}{section.0.6}%
+\contentsline {chapter}{\numberline {1}Contexte général et étude de l'existant}{11}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduction}{11}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Présentation du CHU Hassan II de Fès}{11}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Présentation générale}{11}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Missions et rôle du CHU}{11}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Présentation du service des urgences}{12}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3}Fonctionnement actuel du service des urgences}{12}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Accueil et enregistrement du patient}{12}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Processus de triage médical}{12}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Orientation et prise en charge du patient}{12}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Gestion de la file d'attente}{12}{subsection.1.3.4}%
+\contentsline {section}{\numberline {1.4}Étude de l'existant}{12}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Solution et processus existants}{12}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Intervention du personnel médical dans le triage}{13}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Limites du fonctionnement actuel}{13}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5}Problématique}{13}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Solution proposée}{13}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Présentation de la plateforme}{13}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Objectifs de la solution}{13}{subsection.1.6.2}%
+\contentsline {subsection}{\numberline {1.6.3}Apports de l'intelligence artificielle}{14}{subsection.1.6.3}%
+\contentsline {subsection}{\numberline {1.6.4}Apports de la gestion en temps réel}{14}{subsection.1.6.4}%
+\contentsline {section}{\numberline {1.7}Conclusion}{14}{section.1.7}%
+\contentsline {chapter}{\numberline {2}Analyse et spécification des besoins}{15}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{15}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Identification des acteurs}{15}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Réceptionniste}{15}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Infirmier}{15}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Médecin}{15}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Chef de service}{15}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Administrateur}{16}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.6}Patient}{16}{subsection.2.2.6}%
+\contentsline {section}{\numberline {2.3}Besoins fonctionnels}{16}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Authentification et gestion des rôles}{16}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Gestion des patients}{16}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Gestion des visites}{16}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}Triage assisté par IA}{16}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.5}Gestion de la file d'attente}{16}{subsection.2.3.5}%
+\contentsline {subsection}{\numberline {2.3.6}Gestion des salles et des ressources}{16}{subsection.2.3.6}%
+\contentsline {subsection}{\numberline {2.3.7}Orientation des patients}{16}{subsection.2.3.7}%
+\contentsline {subsection}{\numberline {2.3.8}Gestion des consultations}{17}{subsection.2.3.8}%
+\contentsline {subsection}{\numberline {2.3.9}Suivi du patient}{17}{subsection.2.3.9}%
+\contentsline {subsection}{\numberline {2.3.10}Tableaux de bord et supervision}{17}{subsection.2.3.10}%
+\contentsline {section}{\numberline {2.4}Besoins non fonctionnels}{17}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Sécurité}{17}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Performance}{17}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Disponibilité}{17}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Fiabilité}{17}{subsection.2.4.4}%
+\contentsline {subsection}{\numberline {2.4.5}Ergonomie}{17}{subsection.2.4.5}%
+\contentsline {subsection}{\numberline {2.4.6}Évolutivité}{17}{subsection.2.4.6}%
+\contentsline {section}{\numberline {2.5}Diagramme de cas d'utilisation}{18}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Description des principaux cas d'utilisation}{18}{section.2.6}%
+\contentsline {subsubsection}{\numberline {2.6.0.1}UC1 — Authentification}{18}{subsubsection.2.6.0.1}%
+\contentsline {subsubsection}{\numberline {2.6.0.2}UC2 — Gestion des patients}{18}{subsubsection.2.6.0.2}%
+\contentsline {subsubsection}{\numberline {2.6.0.3}UC3 — Triage infirmier}{18}{subsubsection.2.6.0.3}%
+\contentsline {subsubsection}{\numberline {2.6.0.4}UC4 — Triage assisté par IA}{18}{subsubsection.2.6.0.4}%
+\contentsline {subsubsection}{\numberline {2.6.0.5}UC5 — Gestion des ressources}{19}{subsubsection.2.6.0.5}%
+\contentsline {subsubsection}{\numberline {2.6.0.6}UC6 — Consultation médicale}{19}{subsubsection.2.6.0.6}%
+\contentsline {subsubsection}{\numberline {2.6.0.7}UC7 — Réaffectation médicale}{19}{subsubsection.2.6.0.7}%
+\contentsline {subsubsection}{\numberline {2.6.0.8}UC8 — Suivi patient par code unique}{19}{subsubsection.2.6.0.8}%
+\contentsline {subsubsection}{\numberline {2.6.0.9}UC9 — Supervision chef de service}{19}{subsubsection.2.6.0.9}%
+\contentsline {section}{\numberline {2.7}Conclusion}{19}{section.2.7}%
+\contentsline {chapter}{\numberline {3}Conception et architecture de la solution}{20}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{20}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Architecture générale}{20}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Architecture fonctionnelle}{20}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Architecture technique}{21}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Architecture Frontend}{21}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Architecture Backend}{21}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Architecture de la base de données}{21}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}Communication Frontend / Backend}{21}{subsection.3.4.4}%
+\contentsline {section}{\numberline {3.5}Conception de la base de données}{21}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Modèle conceptuel de données}{21}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Modèle logique de données}{21}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Principales entités}{21}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Relations entre les entités}{22}{subsection.3.5.4}%
+\contentsline {section}{\numberline {3.6}Conception du module d'intelligence artificielle}{22}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Architecture du triage intelligent}{22}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Flux de traitement}{22}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Interaction IA / système}{22}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Validation humaine}{22}{subsection.3.6.4}%
+\contentsline {section}{\numberline {3.7}Communication temps réel}{23}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Principe de fonctionnement de Socket.IO}{23}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Événements temps réel}{23}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Synchronisation des interfaces}{23}{subsection.3.7.3}%
+\contentsline {section}{\numberline {3.8}Diagrammes de conception}{23}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Diagrammes de séquence}{23}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Diagrammes d'activité}{23}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Diagramme de classes}{24}{subsection.3.8.3}%
+\contentsline {section}{\numberline {3.9}Conclusion}{24}{section.3.9}%
+\contentsline {chapter}{\numberline {4}Réalisation et implémentation}{25}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{25}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Environnement de développement}{25}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Technologies utilisées}{25}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Outils de développement}{25}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Module d'authentification et gestion des rôles}{25}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Gestion des patients et des visites}{26}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Module de triage intelligent}{26}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Gestion de la file d'attente}{26}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Gestion des ressources}{26}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Gestion des salles}{26}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Gestion des lits}{26}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}Affectation des ressources}{26}{subsection.4.7.3}%
+\contentsline {subsection}{\numberline {4.7.4}Libération des ressources}{27}{subsection.4.7.4}%
+\contentsline {section}{\numberline {4.8}Gestion de l'orientation des patients}{27}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Gestion des consultations}{27}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Tableaux de bord}{27}{section.4.10}%
+\contentsline {subsection}{\numberline {4.10.1}Dashboard Réceptionniste}{27}{subsection.4.10.1}%
+\contentsline {subsection}{\numberline {4.10.2}Dashboard Infirmier}{27}{subsection.4.10.2}%
+\contentsline {subsection}{\numberline {4.10.3}Dashboard Médecin}{28}{subsection.4.10.3}%
+\contentsline {subsection}{\numberline {4.10.4}Dashboard Chef de service}{28}{subsection.4.10.4}%
+\contentsline {subsection}{\numberline {4.10.5}Dashboard Administrateur}{28}{subsection.4.10.5}%
+\contentsline {section}{\numberline {4.11}Suivi du patient en temps réel}{29}{section.4.11}%
+\contentsline {section}{\numberline {4.12}Synchronisation et notifications en temps réel}{29}{section.4.12}%
+\contentsline {section}{\numberline {4.13}Conclusion}{29}{section.4.13}%
+\contentsline {chapter}{\numberline {5}Intelligence artificielle et triage intelligent}{30}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{30}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Motivation et objectifs de l'utilisation de l'IA}{30}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Principe du triage assisté par IA}{30}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Fonctionnement du module de triage}{30}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Collecte des informations}{30}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Analyse des informations}{31}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Évaluation de la priorité}{31}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Transmission du résultat}{31}{subsection.5.4.4}%
+\contentsline {section}{\numberline {5.5}Interaction entre l'IA et le personnel médical}{31}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Mécanisme de fallback}{31}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Intégration du modèle IA dans la plateforme}{31}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Exemple de scénario de triage}{32}{section.5.8}%
+\contentsline {section}{\numberline {5.9}Limites et précautions}{32}{section.5.9}%
+\contentsline {section}{\numberline {5.10}Conclusion}{32}{section.5.10}%
+\contentsline {chapter}{\numberline {6}Tests, validation et résultats}{33}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction}{33}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Stratégie de test}{33}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Tests fonctionnels}{33}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Tests d'authentification}{33}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Tests de gestion des patients}{33}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Tests du triage}{33}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}Tests de la file d'attente}{34}{subsection.6.3.4}%
+\contentsline {subsection}{\numberline {6.3.5}Tests d'affectation des ressources}{34}{subsection.6.3.5}%
+\contentsline {subsection}{\numberline {6.3.6}Tests d'orientation}{34}{subsection.6.3.6}%
+\contentsline {subsection}{\numberline {6.3.7}Tests des consultations}{34}{subsection.6.3.7}%
+\contentsline {subsection}{\numberline {6.3.8}Tests du suivi patient}{34}{subsection.6.3.8}%
+\contentsline {section}{\numberline {6.4}Tests de synchronisation temps réel}{34}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Tests du workflow complet}{34}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Étape 1 — Enregistrement}{34}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}Étape 2 — Triage IA}{34}{subsection.6.5.2}%
+\contentsline {subsection}{\numberline {6.5.3}Étape 3 — Validation infirmière}{35}{subsection.6.5.3}%
+\contentsline {subsection}{\numberline {6.5.4}Étape 4 — Consultation}{35}{subsection.6.5.4}%
+\contentsline {subsection}{\numberline {6.5.5}Étape 5 — Réaffectation (si nécessaire)}{35}{subsection.6.5.5}%
+\contentsline {subsection}{\numberline {6.5.6}Script automatisé \texttt {test-circuit-complet.js}}{35}{subsection.6.5.6}%
+\contentsline {section}{\numberline {6.6}Problèmes rencontrés et solutions apportées}{35}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Résultats obtenus}{35}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Conclusion}{36}{section.6.8}%
+\contentsline {chapter}{\numberline {7}Bilan et perspectives}{37}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Bilan du projet}{37}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Apports de la solution}{37}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Limites de la plateforme}{37}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Perspectives d'amélioration}{38}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Amélioration du triage intelligent}{38}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}Optimisation de l'orientation}{38}{subsection.7.4.2}%
+\contentsline {subsection}{\numberline {7.4.3}Amélioration du suivi patient}{38}{subsection.7.4.3}%
+\contentsline {subsection}{\numberline {7.4.4}Intégration avec les systèmes hospitaliers}{38}{subsection.7.4.4}%
+\contentsline {subsection}{\numberline {7.4.5}Évolution des tableaux de bord}{38}{subsection.7.4.5}%
+\contentsline {section}{\numberline {7.5}Conclusion}{38}{section.7.5}%
+\contentsline {chapter}{Conclusion générale}{39}{chapter*.24}%
+\contentsline {chapter}{Webographie}{40}{chapter*.25}%
+\contentsline {chapter}{Annexes}{41}{chapter*.26}%
+\contentsline {section}{\numberline {7.6}Annexe A — Diagrammes UML}{41}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Annexe B — Modèle de base de données}{41}{section.7.7}%
+\contentsline {section}{\numberline {7.8}Annexe C — Documentation des API}{41}{section.7.8}%
+\contentsline {section}{\numberline {7.9}Annexe D — Captures d'écran de la plateforme}{42}{section.7.9}%
+\contentsline {section}{\numberline {7.10}Annexe E — Scénarios de test}{42}{section.7.10}%
+\contentsline {paragraph}{Benchmark triage (\texttt {npm run test:triage})}{42}{section.7.10}%
+\contentsline {paragraph}{Test circuit complet (\texttt {npm run test:circuit})}{42}{section.7.10}%
+\contentsline {paragraph}{Scénario de démonstration manuelle}{42}{section.7.10}%

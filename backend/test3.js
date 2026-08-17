@@ -1,0 +1,1 @@
+const { Pool } = require("pg"); const pool = new Pool({ user: "basir", host: "localhost", database: "urgence", password: "1002", port: 5432 }); pool.query("SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname = 'chk_visit_status'").then(res => { console.log(res.rows); pool.end(); });

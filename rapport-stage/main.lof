@@ -1,0 +1,21 @@
+\babel@toc {french}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Diagramme de cas d'utilisation de PICU}}{18}{figure.caption.9}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Diagramme de séquence — Enregistrement d'un patient}}{23}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Diagramme d'activité — Circuit de triage et de prise en charge}}{24}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Diagramme de classes de PICU}}{24}{figure.caption.13}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Page de connexion de PICU}}{26}{figure.caption.14}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Dashboard Réceptionniste — file d'attente et enregistrement}}{27}{figure.caption.15}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Dashboard Infirmier — triage IA et allocation des ressources}}{28}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Dashboard Médecin — patients actifs et consultations}}{28}{figure.caption.17}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Dashboard Chef de service — supervision opérationnelle}}{28}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Dashboard Administrateur — configuration du système}}{29}{figure.caption.19}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Suivi du patient par code unique}}{29}{figure.caption.20}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Proposition de triage IA affichée au personnel infirmier}}{32}{figure.caption.21}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Captures des scripts de test — bench triage et circuit complet}}{36}{figure.caption.23}%
+\addvspace {10\p@ }
