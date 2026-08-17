@@ -1,0 +1,94 @@
+# ── Dependencies ───────────────────────────────────────────────────────────
+node_modules/
+npm-shrinkwrap.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+
+# ── Builds & bundles ───────────────────────────────────────────────────────
+dist/
+dist-ssr/
+build/
+out/
+*.tsbuildinfo
+*.local
+
+# ── Environment & secrets ──────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+!.env*.example
+*.pem
+*.key
+*.p12
+*.p8
+*.jks
+*.mobileprovision
+
+# ── Backend (Express / Node) ───────────────────────────────────────────────
+backend/node_modules/
+backend/.env
+backend/*.log
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# DB
+*.sqlite
+*.sqlite3
+*.db
+
+# ── Frontend (Vite / React) ────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/.env
+
+# ── Mobile (Expo / React Native) ───────────────────────────────────────────
+my-app/node_modules/
+my-app/.expo/
+my-app/dist/
+my-app/web-build/
+my-app/expo-env.d.ts
+my-app/.kotlin/
+my-app/*.orig.*
+my-app/.metro-health-check*
+my-app/.env*.local
+/app-example
+my-app/ios/
+my-app/android/
+
+# ── Rapport / LaTeX ────────────────────────────────────────────────────────
+rapport-stage/*.aux
+rapport-stage/*.log
+rapport-stage/*.out
+rapport-stage/*.toc
+rapport-stage/*.lof
+rapport-stage/*.lot
+rapport-stage/*.bbl
+rapport-stage/*.blg
+rapport-stage/*.synctex.gz
+rapport-stage/*.fls
+rapport-stage/*.fdb_latexmk
+rapport-stage/build/
+rapport-stage/images/*.png
+!rapport-stage/images/IMAGES_A_UPLOADER.md
+
+# ── Logs, OS & editor ──────────────────────────────────────────────────────
+*.log[0-9]*
+*.bak
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.sw?
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

@@ -1,50 +1,28 @@
-# Welcome to your Expo app 👋
+# PICU Mobile — Suivi patient
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Application mobile **Expo** de la plateforme PICU : suivi du parcours patient en temps réel par code unique.
 
-## Get started
+## Fonctionnalités
 
-1. Install dependencies
+- Suivi de la visite par **code unique** (statut : en attente, triage, consultation, sortie).
+- Arrêt automatique de l'actualisation sur les statuts terminaux (sortie, transfert, départ).
+- Synchronisation des dashboards soignants via Socket.IO.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Démarrage
 
 ```bash
-npm run reset-project
+npm install
+npx expo start        # ouvrir avec Expo Go, émulateur ou build dev
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Scripts
 
-## Learn more
+| Script | Description |
+|--------|-------------|
+| `npm start` | Démarrage Expo |
+| `npm run android` | Lancement émulateur Android |
+| `npm run ios` | Lancement simulateur iOS |
+| `npm run web` | Lancement version web |
+| `npm run lint` | Analyse statique (eslint) |
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+> ⚠️ L'API Expo a évolué : consulter la documentation de la version `~54.0.0` avant de modifier le code — voir `AGENTS.md`.
